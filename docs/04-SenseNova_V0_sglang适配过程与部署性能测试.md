@@ -621,11 +621,14 @@ tail -f bench.log
 ```
 测试内容保持原定：
 
-![img_6.png](img_6.png)
+<img width="1044" height="405" alt="image" src="https://github.com/user-attachments/assets/276ff937-8ab8-4e1d-8728-9dc0d7b42c47" />
+
 
 最终性能结果：
 
-![img_7.png](img_7.png)
+<img width="1212" height="300" alt="image" src="https://github.com/user-attachments/assets/1c1e7e76-c69e-43a5-9c05-d4b75403da67" />
+
+
 ```bash
 cd /root/private_data/sensenova-port/patches/V0
 
