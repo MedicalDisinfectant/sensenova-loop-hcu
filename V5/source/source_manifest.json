@@ -1,0 +1,22 @@
+{
+  "versions": {
+    "v4": {
+      "sensenova_loop.py": "00d1f49e04619676b2e8ce35d24f9f7f1dc203d38bbceb103ae574508a556623",
+      "sensenova_mhc_bmm_triton.py": "f789a0acdc2612ae4ab3116861bba5507fa8b717e7569be276d3da4e99e1bf8f",
+      "sensenova_mhc_triton.py": "66c432299db17706fb00763224ca7e36483d37062026e52ccb0c54b4197fe611",
+      "sensenova_router_linear_triton.py": "1a32fda4a3794b782998837aeb9700a124be406a4518d02fb5ed443383beca29",
+      "sensenova_router_norm_triton.py": "2cb0446f6f2998ccffc2dc4c51af00c04bd11ba45408b2dc459340a8d1e1ec14"
+    },
+    "v5": {
+      "sensenova_loop.py": "c0c2d612cfdd662ab96b23c28bb9e85ab493e79c31bb6976b43424b94855e2d3",
+      "sensenova_mhc_bmm_triton.py": "f789a0acdc2612ae4ab3116861bba5507fa8b717e7569be276d3da4e99e1bf8f",
+      "sensenova_mhc_merge_fused_triton.py": "fe35b838c103933374d47dc38bc848a78335ec32dcbe55c0d2ea2358e8a9e9c3",
+      "sensenova_mhc_triton.py": "66c432299db17706fb00763224ca7e36483d37062026e52ccb0c54b4197fe611",
+      "sensenova_router_linear_triton.py": "1a32fda4a3794b782998837aeb9700a124be406a4518d02fb5ed443383beca29",
+      "sensenova_router_norm_triton.py": "2cb0446f6f2998ccffc2dc4c51af00c04bd11ba45408b2dc459340a8d1e1ec14"
+    }
+  },
+  "historical_archive_sha256": "a7f0848e487215ed604a150688ec167314a51407b4c1fadd63216a3acdeea80a",
+  "historical_v6_kernel_unmodified": true,
+  "new_server_gpu_verified": false
+}

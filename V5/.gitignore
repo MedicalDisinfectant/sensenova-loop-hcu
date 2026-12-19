@@ -1,0 +1,10 @@
+runtime/
+__pycache__/
+*.pyc
+verification/
+benchmark/results/
+benchmark/benchmarks/
+benchmark/profiles/
+benchmark/regressions/
+benchmark/evidence/
+benchmark/latest_*_dir.txt

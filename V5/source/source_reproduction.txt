@@ -1,0 +1,4 @@
+V4 ZIP SHA256 verified.
+V4 and V5 manifest hashes verified.
+Historical patch plus kernel: PASS.
+Complete selected patch: PASS.

@@ -1,0 +1,21 @@
+--- V4/sensenova_loop.py
++++ V5/sensenova_loop.py
+@@ -28,6 +28,7 @@
+ from sglang.srt.models import qwen3_5
+ from sglang.srt.models.sensenova_mhc_triton import fused_sinkhorn_2stream
+ from sglang.srt.models.sensenova_mhc_bmm_triton import mhc_bmm_2stream
++from sglang.srt.models.sensenova_mhc_merge_fused_triton import mhc_merge_2stream
+ from sglang.srt.models.sensenova_router_linear_triton import router_linear_8
+ from sglang.srt.models.sensenova_router_norm_triton import router_norm_linear_8
+ 
+@@ -95,9 +96,7 @@
+     ) -> torch.Tensor:
+         streams = post.shape[-1]
+         residual = residual.unflatten(-1, (streams, -1))
+-        mixed = mhc_bmm_2stream(mix.to(residual.dtype), residual)
+-        update = post.to(branch.dtype).unsqueeze(-1) * branch.unsqueeze(-2)
+-        return (mixed + update).flatten(-2)
++        return mhc_merge_2stream(branch, residual, mix, post)
+ 
+ 
+ 
