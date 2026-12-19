@@ -1,0 +1,8 @@
+ROCBLAS_TENSILE_LIBPATH ${TUNED_LIBRARY_DIR}
+ROCBLAS_BINARY_SHA256_PASS
+SERVER_VERIFIED V7 47914 graph {'backend': 'full', 'max_bs': 4, 'bs': [1, 2, 4], 'tc_compiler': 'eager', 'full_prefill_max_req': None, 'full_prefill_prefix_chunk_tokens': None} rocBLAS files 1
+FIXED_SERVER_SEED 20261127 BMM_DEBUG=0 ROUTER_DEBUG=0 NORM_DEBUG=0
+ROUTER_LINEAR_ENABLED 1
+ROUTER_NORM_ENABLED 1
+MERGE_ENABLED 1
+FRONT_ENABLED 1

@@ -1,0 +1,1 @@
+V7 reuses V6 model sources byte-for-byte. No V7 model patch. Historical runtime evidence paths normalized for publication. qwen3_5.py is inherited from V0 and not included here. Vendor tuner source and binary/config database omitted pending redistribution permission.

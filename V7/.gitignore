@@ -1,0 +1,9 @@
+runtime/
+__pycache__/
+*.pyc
+benchmark/benchmarks/
+benchmark/profiles/
+benchmark/regressions/
+benchmark/latest_*_dir.txt
+*.log
+*.pt
