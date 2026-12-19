@@ -1,0 +1,6 @@
+# V8 — MTP and system capacity tuning
+
+Cumulative V7 kernels plus NEXTN draft adaptation. Historical final text configuration: BF16, TP1/PP1, steps/topk/draft tokens 3/1/4, graph BS32, Mamba cache 100, static memory fraction 0.803. Historical 512/512 C32 throughput 441.696 tok/s; 128/128 C32 342.655 tok/s. Strict text agreement at 512/512 C32 round 1 vs 3 was 54/64. Not a new hardware measurement or a multimodal performance claim.
+
+## Setup
+Use a dedicated compatible HCU SGLang 0.5.18 checkout with the historical dependencies and V7 tuned rocBLAS configuration. Obtain model and draft assets separately. Load the DTK environment and historical V6 environment settings. Verify V7 library hashes in their original layout. Copy `source/python/sglang` into the dedicated framework python directory (back up first). Set variables from `config/env.example.sh`, then run `bash scripts/start_v8.sh`. The portable launcher is newly authored and not hardware tested. Historical scripts in `*/historical/` retain original paths and are not standalone; use the original server layout to reproduce sweeps. Benchmark results omit source_dir. No model weights, vendor binaries, raw logs or generated outputs included. Confirm redistribution rights for framework-derived sources before public upload.

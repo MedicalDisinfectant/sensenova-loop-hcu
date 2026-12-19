@@ -1,0 +1,1 @@
+Nine source files are byte-identical to V8 historical snapshots and supplement. Seven model files also match V7.zip. Historical scripts are unmodified archival references; they require the original server layout. Result CSVs omit source_dir. No synthetic source patch is claimed.

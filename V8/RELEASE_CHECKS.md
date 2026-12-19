@@ -1,0 +1,1 @@
+Review manifest verified; nine source files checked; seven inherited files compared to V7; Python AST and shell syntax checked. No hardware execution, complete dependency closure, full task accuracy or redistribution license audit performed. Historical scripts may reference omitted external assets.
