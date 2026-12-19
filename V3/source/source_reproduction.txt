@@ -1,0 +1,8 @@
+Offline verification scope
+PASS 26/26 review archive manifest entries
+PASS V2 baseline, four V3 runtime module hashes, and historical Router copy
+PASS Historical diff + standalone Router, 4/4 byte-identical
+PASS Generated V2 to V3 patch, 4/4 byte-identical
+PASS Sinkhorn and BMM unchanged
+Not verified: original archive and historical probe identity (see PROVENANCE.md)
+No HCU performance or accuracy claims.

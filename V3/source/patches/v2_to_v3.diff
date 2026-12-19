@@ -1,0 +1,19 @@
+--- V2/sensenova_loop.py
++++ V3/sensenova_loop.py
+@@ -28,6 +28,7 @@
+ from sglang.srt.models import qwen3_5
+ from sglang.srt.models.sensenova_mhc_triton import fused_sinkhorn_2stream
+ from sglang.srt.models.sensenova_mhc_bmm_triton import mhc_bmm_2stream
++from sglang.srt.models.sensenova_router_linear_triton import router_linear_8
+
+
+ class SenseNovaMHCRouter(nn.Module):
+@@ -62,7 +63,7 @@
+         residual = hidden_states.unflatten(-1, (self.streams, -1))
+         flat = hidden_states.float()
+         normalized = flat * torch.rsqrt(flat.square().mean(-1, keepdim=True) + 1e-6)
+-        logits = F.linear(normalized, self.weight, self.bias)
++        logits = router_linear_8(normalized, self.weight, self.bias)
+         pre = logits[..., : self.streams].sigmoid()
+         post = 2 * logits[..., self.streams : 2 * self.streams].sigmoid()
+         if self.fixed_identity:
