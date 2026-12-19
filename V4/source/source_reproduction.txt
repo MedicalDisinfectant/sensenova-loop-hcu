@@ -1,0 +1,4 @@
+V3 manifest hashes: PASS
+V4 manifest hashes: PASS
+Selected patch applied to V3: all five files byte-identical
+Historical diff applied to V3 model: byte-identical; historical kernel hash matches

@@ -1,0 +1,2 @@
+# Provenance
+Five runtime model files are byte-identical to V4_review.zip. V3 baseline checked against V3_review.zip and historical manifest. Historical V5-B naming is retained, including SENSENOVA_V5_ROUTER_NORM. The historical trace path in sensenova_loop.py is retained; launch clears inherited SenseNova flags. Historical probe/reference files and original prepare/pack scripts are excluded; release restore replaces prepare. A/B scripts are adapted to release runtime paths. Six-case benchmark is adapted from V1.
