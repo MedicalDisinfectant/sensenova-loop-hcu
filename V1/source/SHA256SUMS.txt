@@ -1,0 +1,3 @@
+bd1a7830319e979c36920ac969de8debe614630153df1b5085040fb1f5be92d4  patches/v1_sinkhorn_original.patch
+a35764d5af603bfdaab325796042e71e6b7e3127cca5d8851e99122ffa34ccb7  python/sglang/srt/models/sensenova_loop.py
+66c432299db17706fb00763224ca7e36483d37062026e52ccb0c54b4197fe611  python/sglang/srt/models/sensenova_mhc_triton.py

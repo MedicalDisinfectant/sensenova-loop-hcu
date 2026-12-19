@@ -1,0 +1,17 @@
+V0 -> V1 Source Reproduction Verification
+Verification time: 2026-12-17T09:50:27Z
+
+V0 baseline SHA256:
+0e35fed31cb77c80b0d291f43fe0a6cf4510b986ccd21276f49000cf549f7793  sensenova_loop.py
+
+Reconstructed V1 SHA256:
+a35764d5af603bfdaab325796042e71e6b7e3127cca5d8851e99122ffa34ccb7  sensenova_loop.py
+66c432299db17706fb00763224ca7e36483d37062026e52ccb0c54b4197fe611  sensenova_mhc_triton.py
+
+PASS: sensenova_loop.py
+PASS: sensenova_mhc_triton.py
+
+Both reconstructed files are byte-identical
+to the historical V1 source files.
+
+Scope: source reproduction only.
