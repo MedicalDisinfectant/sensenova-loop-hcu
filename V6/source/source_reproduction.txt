@@ -1,0 +1,4 @@
+V5 ZIP SHA256 verified.
+V6 review SHA256 manifest verified.
+Historical patch plus new kernel: byte-identical.
+Selected patch: byte-identical.

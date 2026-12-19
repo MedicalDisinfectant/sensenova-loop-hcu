@@ -1,0 +1,40 @@
+--- V5/sensenova_loop.py
++++ V6/sensenova_loop.py
+@@ -28,6 +28,7 @@
+ from sglang.srt.models import qwen3_5
+ from sglang.srt.models.sensenova_mhc_triton import fused_sinkhorn_2stream
+ from sglang.srt.models.sensenova_mhc_bmm_triton import mhc_bmm_2stream
++from sglang.srt.models.sensenova_mhc_front_fused_triton import mhc_front_2stream
+ from sglang.srt.models.sensenova_mhc_merge_fused_triton import mhc_merge_2stream
+ from sglang.srt.models.sensenova_router_linear_triton import router_linear_8
+ from sglang.srt.models.sensenova_router_norm_triton import router_norm_linear_8
+@@ -64,24 +65,11 @@
+     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, bool]:
+         residual = hidden_states.unflatten(-1, (self.streams, -1))
+         logits = router_norm_linear_8(hidden_states, self.weight, self.bias)
+-        pre = logits[..., : self.streams].sigmoid()
+-        post = 2 * logits[..., self.streams : 2 * self.streams].sigmoid()
+-        if self.fixed_identity:
+-            flat = hidden_states.float()
+-            mix = torch.eye(self.streams, device=flat.device, dtype=torch.float32)
+-            mix = mix.expand(*flat.shape[:-1], self.streams, self.streams)
+-        else:
+-            mix = logits[..., 2 * self.streams :].unflatten(
+-                -1, (self.streams, self.streams)
+-            )
+-            if self._use_fused_sinkhorn:
+-                mix = fused_sinkhorn_2stream(mix, iterations=self.iterations)
+-            else:
+-                for _ in range(self.iterations):
+-                    mix = mix - torch.logsumexp(mix, dim=-1, keepdim=True)
+-                    mix = mix - torch.logsumexp(mix, dim=-2, keepdim=True)
+-                mix = mix.exp()
+-        branch = mhc_bmm_2stream(pre.to(residual.dtype).unsqueeze(-2), residual).squeeze(-2)
++        branch, mix, post = mhc_front_2stream(
++            logits, residual, iterations=self.iterations,
++            fixed_identity=self.fixed_identity, streams=self.streams,
++            use_fused_sinkhorn=self._use_fused_sinkhorn,
++        )
+         if self.pre_scale != 1.0:
+             branch = branch * self.pre_scale
+         # MHCState supplies the norm arguments; False leaves norm to the caller.
